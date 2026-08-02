@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!--
+        ATENÇÃO: este arquivo é para você MESCLAR com o AndroidManifest.xml
+        que o Android Studio já gerou no seu projeto novo — não apague o que
+        já existe (tema, ícone). Apenas adicione:
+          1) as duas <uses-permission> abaixo
+          2) android:name=".MultiApp" e android:usesCleartextTraffic="true"
+             dentro da tag <application> já existente
+          3) as 4 tags <activity> de slot dentro de <application>
+    -->
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <application
+        android:name=".MultiApp"
+        android:allowBackup="true"
+        android:icon="@android:drawable/sym_def_app_icon"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:usesCleartextTraffic="true"
+        android:theme="@style/Theme.AppCompat.DayNight.NoActionBar">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!--
+            Cada janela roda no seu PRÓPRIO processo Android (":slot1", ":slot2"...).
+            É isso que garante que cookies/cache/localStorage de uma não vazam
+            para as outras — cada processo tem seu diretório de dados do WebView
+            totalmente separado (via WebView.setDataDirectorySuffix em MultiApp.kt).
+        -->
+        <activity
+            android:name=".slots.BrowserActivitySlot1"
+            android:process=":slot1"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:exported="false" />
+        <activity
+            android:name=".slots.BrowserActivitySlot2"
+            android:process=":slot2"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:exported="false" />
+        <activity
+            android:name=".slots.BrowserActivitySlot3"
+            android:process=":slot3"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:exported="false" />
+        <activity
+            android:name=".slots.BrowserActivitySlot4"
+            android:process=":slot4"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:exported="false" />
+
+    </application>
+
+</manifest>
